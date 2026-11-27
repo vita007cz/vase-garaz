@@ -1,17 +1,31 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import articles from "../data/articles.json";
 ---
 
-<html lang="cs">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<a class="skip-link" href="#main"></a>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="VašeGaráž.cz – recenze aut, historie a technika">
+	<h1>VašeGaráž – automobilový magazín</h1>
+	<p>Testy ojetin, technické tipy, historie a praktické doplňky do auta.</p>
+
+	<section aria-labelledby="latest-heading">
+		<h2 id="latest-heading">Nejnovější články</h2>
+
+		<ul>
+			{articles.map((article) => (
+				<li>
+					<article>
+						<p>
+							{article.category} &bull; {article.date} &bull;{" "}
+							{article.readTime}
+						</p>
+						<h3>{article.title}</h3>
+						<p>{article.excerpt}</p>
+						<a href={`/clanky/${article.slug}/`}>
+							Přečíst článek: {article.title}
+						</a>
+					</article>
+				</li>
+			))}
+		</ul>
+	</section>
+</BaseLayout>
