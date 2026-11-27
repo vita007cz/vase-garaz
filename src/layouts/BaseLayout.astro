@@ -1,0 +1,45 @@
+---
+const {
+    title = "VašeGaráž.cz – automobilový magazín",
+    description = "Recenze ojetin, historie aut, technika a praktické doplňky.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+    </head>
+    <body>
+        <a href="#main" class="skip-link">
+            Přeskočit na hlavní obsah
+        </a>
+
+        <header>
+            <p>
+                <a href="/">VašeGaráž.cz</a>
+            </p>
+            <nav aria-label="Hlavní navigace">
+                <ul>
+                    <li>
+                        <a href="/">Úvod</a>
+                    </li>
+                    <li>
+                        <a href="/poradna/">Poradna</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main">
+            <slot />
+        </main>
+
+        <footer>
+            <p>&copy; 2026 VašeGaráž.cz</p>
+        </footer>
+    </body>
+</html>

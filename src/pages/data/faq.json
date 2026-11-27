@@ -1,0 +1,14 @@
+[
+    {
+        "id": "faq-1",
+        "category": "Technika",
+        "question": "Musí se nová autobaterie vždycky nakódovat přes diagnostiku?",
+        "answer": "Pokud má auto systém správy baterie (BEM nebo Start-Stop), tak ano. Řídicí jednotka upravuje dobíjecí napětí podle stáří původní baterie."
+    },
+    {
+        "id": "faq-2",
+        "category": "Technika",
+        "question": "Jak za jízdy poznám, že se zrovna vypaluje DPF filtr?",
+        "answer": "Nejčastěji podle zvýšených volnoběžných otáček kolem 1 000 ot./min, běžícího ventilátoru chladiče i v zimě a lehce hrubšího zvuku motoru."
+    }
+]
