@@ -10,5 +10,11 @@
         "category": "Technika",
         "question": "Jak za jízdy poznám, že se zrovna vypaluje DPF filtr?",
         "answer": "Nejčastěji podle zvýšených volnoběžných otáček kolem 1 000 ot./min, běžícího ventilátoru chladiče i v zimě a lehce hrubšího zvuku motoru."
+    },
+    {
+        "id": "faq-3",
+        "category": "Technika",
+        "question": "Jak zkontrolovat opravdový nájezd vozidla před nákupem?",
+        "answer": "Nechte si prověřit historii díky VIN vozidla přes např. službu Cebia. Dále se u některých aut dá zjistit diagnostikou reálný nájezd. "
     }
 ]

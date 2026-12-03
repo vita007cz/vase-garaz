@@ -6,10 +6,14 @@
         --color-muted: #555555;
         --color-border: #dddddd;
         --color-primary: #c62828;
+        --color-accent-text: #c62828;
         --color-ok: #1b5e20;
         --color-bad: #b71c1c;
 
         --font-main: system-ui, -apple-system, sans-serif;
+        --fs-sm: 0.875rem;
+        --fs-base: 1rem;
+        --fs-lg: 1.25rem;
 
         --space-sm: 0.5rem;
         --space-md: 1rem;
@@ -25,6 +29,7 @@
         --color-muted: #aaaaaa;
         --color-border: #333333;
         --color-primary: #e03131;
+        --color-accent-text: #ff6b6b;
         --color-ok: #81c784;
         --color-bad: #ef9a9a;
     }

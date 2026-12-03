@@ -29,7 +29,11 @@ const {
         <p class="hero__text">{excerpt}</p>
         {slug && (
             <div>
-                <Button href={`/clanky/${slug}/`} variant="primary">
+                <Button
+                    href={`/clanky/${slug}/`}
+                    variant="primary"
+                    ariaLabel={`Přečíst článek ${title}`}
+                >
                     Přečíst článek
                 </Button>
             </div>

@@ -60,7 +60,7 @@ const { currentPath = "/" } = Astro.props;
     const menuBtn = document.querySelector("#menu-toggle");
     const nav = document.querySelector("#main-nav");
 
-    const updateThemeLabel = (theme) => {
+    const updateThemeLabel = (theme: string) => {
         if (themeBtn) {
             themeBtn.textContent =
                 theme === "dark" ? "Světlý režim" : "Tmavý režim";
@@ -80,7 +80,7 @@ const { currentPath = "/" } = Astro.props;
     });
 
     menuBtn?.addEventListener("click", () => {
-        const isOpen = nav.classList.toggle("is-open");
+        const isOpen = nav?.classList.toggle("is-open") ?? false;
         menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
 </script>

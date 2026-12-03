@@ -16,12 +16,13 @@
     }
 
     .header__logo {
-        font-size: 1.25rem;
+        font-size: var(--fs-lg);
         font-weight: 800;
+        margin-right: auto;
     }
 
     .header__accent {
-        color: var(--color-primary);
+        color: var(--color-accent-text);
     }
 
     .header__actions {
@@ -73,34 +74,6 @@
         background-color: var(--color-bg);
     }
 
-    /* Filtr rubrik */
-    .filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-sm);
-        margin-block: var(--space-md) var(--space-sm);
-    }
-
-    .filter-bar__btn {
-        padding: 0.45rem 0.9rem;
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius);
-        background-color: var(--color-surface);
-        cursor: pointer;
-        font-weight: 600;
-    }
-
-    .filter-bar__btn.is-active,
-    .filter-bar__btn:hover {
-        background-color: var(--color-primary);
-        border-color: var(--color-primary);
-        color: #fff;
-    }
-
-    .filter-status {
-        font-size: 0.875rem;
-        color: var(--color-muted);
-    }
 
     /* Detail článku a boční sloupec */
     .article-back {
@@ -111,6 +84,118 @@
         display: grid;
         grid-template-columns: 1fr;
         gap: var(--space-lg);
+    }
+
+    /* Tlačítko */
+    .btn {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn--primary {
+        background-color: var(--color-primary);
+        color: #fff;
+    }
+
+    .btn--secondary {
+        background-color: var(--color-bg);
+        border-color: var(--color-muted);
+        color: var(--color-text);
+    }
+
+    .btn:hover {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+
+    /* Mřížka článků */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(23rem, 1fr));
+        gap: var(--space-md);
+        margin-top: var(--space-md);
+    }
+
+    @media (min-width: 50rem) {
+        .cards__item--wide {
+            grid-column: span 2;
+        }
+    }
+
+    /* Karta článku + Container Query */
+    .card-wrap {
+        container-type: inline-size;
+        container-name: card;
+        height: 100%;
+    }
+
+    .card {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card--featured {
+        border-color: var(--color-primary);
+    }
+
+    .card__img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    .card__body {
+        padding: var(--space-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        flex: 1;
+    }
+
+    .card__meta {
+        font-size: var(--fs-sm);
+        color: var(--color-muted);
+    }
+
+    .card__title {
+        font-size: 1.15rem;
+    }
+
+    .card__title a:hover {
+        color: var(--color-accent-text);
+    }
+
+    .card__text {
+        font-size: 0.95rem;
+        color: var(--color-muted);
+    }
+
+    .card__footer {
+        margin-top: auto;
+        padding-top: var(--space-sm);
+    }
+
+    /* Od šířky kontejneru 32rem se karta sama přepne na horizontální */
+    @container card (min-width: 38rem) {
+        .card {
+            flex-direction: row;
+        }
+
+        .card__img {
+            width: 42%;
+            height: 100%;
+            aspect-ratio: auto;
+        }
     }
 
     @media (min-width: 56rem) {
@@ -127,7 +212,7 @@
     }
 
     .article-detail__meta {
-        font-size: 0.9rem;
+        font-size: var(--fs-sm);
         color: var(--color-muted);
     }
 
@@ -201,7 +286,7 @@
 
     .spec-box__heading {
         margin-bottom: var(--space-sm);
-        font-size: 1rem;
+        font-size: var(--fs-base);
     }
 
     .spec-box__heading--pros {
@@ -228,7 +313,7 @@
             display: block;
             padding-top: 0;
             border-top: none;
-            margin-left: auto;
+
         }
 
         .nav__list {
@@ -263,9 +348,9 @@
     }
 
     .hero__tag {
-        font-size: 0.85rem;
+        font-size: var(--fs-sm);
         font-weight: 700;
-        color: var(--color-primary);
+        color: var(--color-accent-text);
         text-transform: uppercase;
     }
 
@@ -309,14 +394,14 @@
 
     .faq__cat {
         display: block;
-        font-size: 0.75rem;
-        color: var(--color-primary);
+        font-size: var(--fs-sm);
+        color: var(--color-accent-text);
         text-transform: uppercase;
     }
 
     .faq__icon {
-        font-size: 1.25rem;
-        color: var(--color-primary);
+        font-size: var(--fs-lg);
+        color: var(--color-accent-text);
     }
 
     .faq[open] .faq__icon {

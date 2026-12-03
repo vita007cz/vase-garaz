@@ -15,7 +15,7 @@
             "Dvoulitrový diesel 2.0 TDI Common-Rail s manuálním šestikvaltem zvládá při pravidelných výměnách oleje bez potíží i přes 350 tisíc kilometrů se spotřebou kolem 5,5 litru."
         ],
         "specs": {
-            "title": "Technické údaje – Audi A4 B8 Avant 2.0 TDI",
+            "title": "Technické údaje",
             "rows": [
                 {
                     "label": "Motor",
@@ -97,7 +97,7 @@
             "Na krátké trasy dodnes skvěle slouží jednoduchý benzín 1.6 MPI (75 kW), největší slabinou starších kusů ale zůstává koroze prahů."
         ],
         "specs": {
-            "title": "Základní parametry – Škoda Octavia II 1.6 MPI",
+            "title": "Základní parametry",
             "rows": [
                 {
                     "label": "Roky výroby",

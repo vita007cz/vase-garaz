@@ -9,7 +9,7 @@ const { specs } = Astro.props;
 
     <table class="spec-box__table">
         <tbody>
-            {specs.rows.map((row) => (
+            {specs.rows.map((row: { label: string; value: string }) => (
                 <tr>
                     <th scope="row">{row.label}</th>
                     <td>{row.value}</td>
@@ -22,7 +22,7 @@ const { specs } = Astro.props;
         <div>
             <h3 class="spec-box__heading spec-box__heading--pros">Plusy</h3>
             <ul class="spec-box__list">
-                {specs.pros.map((item) => (
+                {specs.pros.map((item: string) => (
                     <li>+ {item}</li>
                 ))}
             </ul>
@@ -31,8 +31,8 @@ const { specs } = Astro.props;
         <div>
             <h3 class="spec-box__heading spec-box__heading--cons">Mínusy</h3>
             <ul class="spec-box__list">
-                {specs.cons.map((item) => (
-                    <li>− {item}</li>
+                {specs.cons.map((item: string) => (
+                    <li>- {item}</li>
                 ))}
             </ul>
         </div>
