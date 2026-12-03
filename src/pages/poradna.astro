@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import FAQItem from "../components/FAQItem.astro";
+import faqData from "../data/faq.json";
+---
+
+<BaseLayout title="Poradna a FAQ | VašeGaráž.cz" currentPath="/poradna">
+    <Hero
+        title="Technická poradna"
+        excerpt="Krátké odpovědi na nejčastější otázky kolem servisu, diagnostiky a údržby."
+        category="FAQ"
+        variant="compact"
+    />
+
+    <div class="faq-list">
+        {faqData.map((item, index) => (
+            <FAQItem
+                question={item.question}
+                answer={item.answer}
+                category={item.category}
+                isOpen={index === 0}
+            />
+        ))}
+    </div>
+</BaseLayout>

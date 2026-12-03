@@ -1,0 +1,16 @@
+---
+const { question, answer, category, isOpen = false } = Astro.props;
+---
+
+<details class="faq" name="faq" open={isOpen}>
+    <summary class="faq__summary">
+        <span>
+            <small class="faq__cat">{category}</small>
+            {question}
+        </span>
+        <span class="faq__icon" aria-hidden="true">
+            +
+        </span>
+    </summary>
+    <p class="faq__answer">{answer}</p>
+</details>

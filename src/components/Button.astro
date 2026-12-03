@@ -1,0 +1,14 @@
+---
+const { href, variant = "primary", ariaLabel } = Astro.props;
+const classes = `btn btn--${variant}`;
+---
+
+{href ? (
+    <a href={href} class={classes} aria-label={ariaLabel}>
+        <slot />
+    </a>
+) : (
+    <button type="button" class={classes} aria-label={ariaLabel}>
+        <slot />
+    </button>
+)}

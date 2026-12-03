@@ -1,29 +1,42 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import ArticleCard from "../components/ArticleCard.astro";
 import articles from "../data/articles.json";
+
+const featured = articles.find((a) => a.isFeatured) || articles[0];
 ---
 
-<BaseLayout title="VašeGaráž.cz – recenze aut, historie a technika">
-	<h1>VašeGaráž – automobilový magazín</h1>
-	<p>Testy ojetin, technické tipy, historie a praktické doplňky do auta.</p>
+<BaseLayout
+	title="VašeGaráž.cz – recenze aut, historie a technika"
+	currentPath="/"
+>
+	<Hero
+		title={featured.title}
+		excerpt={featured.excerpt}
+		category={featured.category}
+		slug={featured.slug}
+		image={featured.image}
+		imageAlt={featured.imageAlt}
+		variant="default"
+	/>
 
 	<section aria-labelledby="latest-heading">
 		<h2 id="latest-heading">Nejnovější články</h2>
 
-		<ul>
+		<ul class="cards">
 			{articles.map((article) => (
-				<li>
-					<article>
-						<p>
-							{article.category} &bull; {article.date} &bull;{" "}
-							{article.readTime}
-						</p>
-						<h3>{article.title}</h3>
-						<p>{article.excerpt}</p>
-						<a href={`/clanky/${article.slug}/`}>
-							Přečíst článek: {article.title}
-						</a>
-					</article>
+				<li class:list={[{ "cards__item--wide": article.isFeatured }]}>
+					<ArticleCard
+						title={article.title}
+						excerpt={article.excerpt}
+						category={article.category}
+						date={article.date}
+						slug={article.slug}
+						image={article.image}
+						imageAlt={article.imageAlt}
+						isFeatured={article.isFeatured}
+					/>
 				</li>
 			))}
 		</ul>

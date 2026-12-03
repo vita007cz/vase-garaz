@@ -1,0 +1,86 @@
+---
+const { currentPath = "/" } = Astro.props;
+---
+
+<header class="header">
+    <div class="header__inner u-container">
+        <a href="/" class="header__logo">
+            Vaše<span class="header__accent">Garáž</span>.cz
+        </a>
+
+        <div class="header__actions">
+            <button type="button" class="header__btn" id="theme-toggle">
+                Tmavý režim
+            </button>
+            <button
+                type="button"
+                class="header__btn header__btn--menu"
+                id="menu-toggle"
+                aria-expanded="false"
+                aria-controls="main-nav"
+            >
+                Menu
+            </button>
+        </div>
+
+        <nav class="nav" id="main-nav" aria-label="Hlavní navigace">
+            <ul class="nav__list">
+                <li>
+                    <a
+                        href="/"
+                        class:list={[
+                            "nav__link",
+                            { "nav__link--active": currentPath === "/" },
+                        ]}
+                    >
+                        Úvod
+                    </a>
+                </li>
+                <li>
+                    <a
+                        href="/poradna/"
+                        class:list={[
+                            "nav__link",
+                            {
+                                "nav__link--active":
+                                    currentPath.startsWith("/poradna"),
+                            },
+                        ]}
+                    >
+                        Poradna
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<script>
+    const themeBtn = document.querySelector("#theme-toggle");
+    const menuBtn = document.querySelector("#menu-toggle");
+    const nav = document.querySelector("#main-nav");
+
+    const updateThemeLabel = (theme) => {
+        if (themeBtn) {
+            themeBtn.textContent =
+                theme === "dark" ? "Světlý režim" : "Tmavý režim";
+        }
+    };
+
+    updateThemeLabel(document.documentElement.dataset.theme || "light");
+
+    themeBtn?.addEventListener("click", () => {
+        const next =
+            document.documentElement.dataset.theme === "dark"
+                ? "light"
+                : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("theme", next);
+        updateThemeLabel(next);
+    });
+
+    menuBtn?.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+</script>
