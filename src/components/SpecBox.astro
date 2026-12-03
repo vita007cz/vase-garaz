@@ -1,0 +1,40 @@
+---
+const { specs } = Astro.props;
+---
+
+<section class="spec-box" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="spec-box__title">
+        {specs.title}
+    </h2>
+
+    <table class="spec-box__table">
+        <tbody>
+            {specs.rows.map((row) => (
+                <tr>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.value}</td>
+                </tr>
+            ))}
+        </tbody>
+    </table>
+
+    <div class="spec-box__verdict">
+        <div>
+            <h3 class="spec-box__heading spec-box__heading--pros">Plusy</h3>
+            <ul class="spec-box__list">
+                {specs.pros.map((item) => (
+                    <li>+ {item}</li>
+                ))}
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="spec-box__heading spec-box__heading--cons">Mínusy</h3>
+            <ul class="spec-box__list">
+                {specs.cons.map((item) => (
+                    <li>− {item}</li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</section>

@@ -5,6 +5,7 @@ import ArticleCard from "../components/ArticleCard.astro";
 import articles from "../data/articles.json";
 
 const featured = articles.find((a) => a.isFeatured) || articles[0];
+const categories = ["Vše", ...new Set(articles.map((a) => a.category))];
 ---
 
 <BaseLayout
@@ -24,9 +25,36 @@ const featured = articles.find((a) => a.isFeatured) || articles[0];
 	<section aria-labelledby="latest-heading">
 		<h2 id="latest-heading">Nejnovější články</h2>
 
+		<div
+			class="filter-bar"
+			role="group"
+			aria-label="Filtrovat články podle rubriky"
+		>
+			{categories.map((cat, index) => (
+				<button
+					type="button"
+					class:list={[
+						"filter-bar__btn",
+						{ "is-active": index === 0 },
+					]}
+					data-filter={cat}
+					aria-pressed={index === 0 ? "true" : "false"}
+				>
+					{cat}
+				</button>
+			))}
+		</div>
+
+		<p class="filter-status" id="filter-status" aria-live="polite">
+			Zobrazeno článků: {articles.length}
+		</p>
+
 		<ul class="cards">
 			{articles.map((article) => (
-				<li class:list={[{ "cards__item--wide": article.isFeatured }]}>
+				<li
+					class:list={[{ "cards__item--wide": article.isFeatured }]}
+					data-category={article.category}
+				>
 					<ArticleCard
 						title={article.title}
 						excerpt={article.excerpt}
@@ -42,3 +70,33 @@ const featured = articles.find((a) => a.isFeatured) || articles[0];
 		</ul>
 	</section>
 </BaseLayout>
+
+<script>
+	const buttons = document.querySelectorAll("[data-filter]");
+	const items = document.querySelectorAll("[data-category]");
+	const status = document.querySelector("#filter-status");
+
+	buttons.forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const selected = btn.dataset.filter;
+			let count = 0;
+
+			buttons.forEach((b) => {
+				const active = b === btn;
+				b.classList.toggle("is-active", active);
+				b.setAttribute("aria-pressed", String(active));
+			});
+
+			items.forEach((item) => {
+				const show =
+					selected === "Vše" || item.dataset.category === selected;
+				item.classList.toggle("u-hidden", !show);
+				if (show) count++;
+			});
+
+			if (status) {
+				status.textContent = `Zobrazeno článků: ${count}`;
+			}
+		});
+	});
+</script>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Button from "../../components/Button.astro";
+import SpecBox from "../../components/SpecBox.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import articles from "../../data/articles.json";
+
+export function getStaticPaths() {
+    return articles.map((article) => ({
+        params: { slug: article.slug },
+        props: { article },
+    }));
+}
+
+const { article } = Astro.props;
+const others = articles.filter((a) => a.slug !== article.slug);
+---
+
+<BaseLayout
+    title={`${article.title} | VašeGaráž.cz`}
+    description={article.excerpt}
+    currentPath={`/clanky/${article.slug}`}
+>
+    <div class="article-back">
+        <Button href="/" variant="secondary">
+            &larr; Zpět na články
+        </Button>
+    </div>
+
+    <div class="article-layout">
+        <article class="article-detail">
+            <p class="article-detail__meta">
+                {article.category} &bull; {article.author} &bull; {article.date}{" "}
+                &bull; {article.readTime}
+            </p>
+            <h1>{article.title}</h1>
+
+            <img
+                src={article.image}
+                alt={article.imageAlt}
+                class="article-detail__img"
+                width="1200"
+                height="675"
+            />
+
+            <div class="article-detail__text">
+                {article.content.map((paragraph) => (
+                    <p>{paragraph}</p>
+                ))}
+            </div>
+
+            {article.specs && <SpecBox specs={article.specs} />}
+        </article>
+
+        <aside aria-labelledby="more-heading">
+            <h2 id="more-heading" class="article-aside__title">
+                Další články
+            </h2>
+            <ul class="article-aside__list">
+                {others.map((item) => (
+                    <li>
+                        <ArticleCard
+                            title={item.title}
+                            excerpt={item.excerpt}
+                            category={item.category}
+                            date={item.date}
+                            slug={item.slug}
+                            image={item.image}
+                            imageAlt={item.imageAlt}
+                        />
+                    </li>
+                ))}
+            </ul>
+        </aside>
+    </div>
+</BaseLayout>

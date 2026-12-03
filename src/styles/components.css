@@ -73,6 +73,151 @@
         background-color: var(--color-bg);
     }
 
+    /* Filtr rubrik */
+    .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-block: var(--space-md) var(--space-sm);
+    }
+
+    .filter-bar__btn {
+        padding: 0.45rem 0.9rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background-color: var(--color-surface);
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .filter-bar__btn.is-active,
+    .filter-bar__btn:hover {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+
+    .filter-status {
+        font-size: 0.875rem;
+        color: var(--color-muted);
+    }
+
+    /* Detail článku a boční sloupec */
+    .article-back {
+        margin-block: var(--space-md);
+    }
+
+    .article-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    @media (min-width: 56rem) {
+        .article-layout {
+            grid-template-columns: 2fr 1fr;
+            align-items: start;
+        }
+    }
+
+    .article-detail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    .article-detail__meta {
+        font-size: 0.9rem;
+        color: var(--color-muted);
+    }
+
+    .article-detail__img {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: var(--radius);
+    }
+
+    .article-detail__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    .article-aside__title {
+        margin-bottom: var(--space-md);
+    }
+
+    .article-aside__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    /* Tabulka technických parametrů (SpecBox) */
+    .spec-box {
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        padding: var(--space-md);
+        margin-top: var(--space-md);
+    }
+
+    .spec-box__title {
+        margin-bottom: var(--space-md);
+        padding-bottom: var(--space-sm);
+        border-bottom: 2px solid var(--color-primary);
+    }
+
+    .spec-box__table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: var(--space-md);
+    }
+
+    .spec-box__table th,
+    .spec-box__table td {
+        padding: var(--space-sm);
+        text-align: left;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .spec-box__table th {
+        width: 40%;
+        color: var(--color-muted);
+    }
+
+    .spec-box__verdict {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    @media (min-width: 40rem) {
+        .spec-box__verdict {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .spec-box__heading {
+        margin-bottom: var(--space-sm);
+        font-size: 1rem;
+    }
+
+    .spec-box__heading--pros {
+        color: var(--color-ok);
+    }
+
+    .spec-box__heading--cons {
+        color: var(--color-bad);
+    }
+
+    .spec-box__list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
     @media (min-width: 48rem) {
         .header__btn--menu {
             display: none;

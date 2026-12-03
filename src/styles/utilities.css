@@ -3,5 +3,10 @@
         max-width: 70rem;
         margin: 0 auto;
         padding: 0 var(--space-md);
+
+    }
+
+    .u-hidden {
+        display: none;
     }
 }
