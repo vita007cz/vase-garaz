@@ -8,7 +8,7 @@
         "date": "2026-11-10",
         "readTime": "6 min",
         "isFeatured": true,
-        "image": "/images/audi-a4.jpg",
+        "image": "/images/audi-a4.webp",
         "imageAlt": "Tmavé Audi A4 B8 Avant zaparkované na silnici",
         "content": [
             "Audi A4 generace B8 se začalo vyrábět v roce 2007, ale na silnicích pořád nepůsobí zastarale. Posunutí přední nápravy dopředu je znát na stabilitě v zatáčkách.",
@@ -49,7 +49,7 @@
         "date": "2026-11-04",
         "readTime": "5 min",
         "isFeatured": false,
-        "image": "/images/carplay.jpg",
+        "image": "/images/carplay.webp",
         "imageAlt": "Rozhraní Apple CarPlay na širokoúhlém displeji v interiéru auta",
         "content": [
             "Auta z let 2008 až 2015 mají pořád solidní interiér, ale originální navigace už jsou zastaralé.",
@@ -90,7 +90,7 @@
         "date": "2026-10-27",
         "readTime": "5 min",
         "isFeatured": false,
-        "image": "/images/octavia-2.jpg",
+        "image": "/images/octavia-2.webp",
         "imageAlt": "Černá Škoda Octavia druhé generace zepředu",
         "content": [
             "Druhá generace Octavie z roku 2004 přinesla víceprvkovou zadní nápravu a mnohem víc místa pro zadní cestující.",
